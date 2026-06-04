@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>이예슬 — 분양기획 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --paper: #eaf5ff;
+    --paper-2: #dcefff;
+    --card: #ffffff;
+    --ink: #4a5a78;
+    --ink-soft: #7585a0;
+    --ink-faint: #a6b3ca;
+    --line: rgba(74, 110, 160, 0.16);
+    --line-soft: rgba(74, 110, 160, 0.09);
+    --accent: #4aa3e6;
+    --accent-soft: #9bd0f2;
+    --pink: #f7a8cc;
+    --pink-soft: #ffd9ea;
+    --lav: #c9b8f0;
+    --navy: #5a7fc0;
+    --serif: "Noto Serif KR", serif;
+    --display: "Pretendard", -apple-system, sans-serif;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    --maxw: 1180px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: linear-gradient(180deg, #d6ecff 0%, #eaf5ff 22%, #f3faff 60%, #fff6fb 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--pink); color: #fff; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed;
+    top: 16px; left: 50%; transform: translateX(-50%);
+    z-index: 100;
+    width: calc(100% - 40px); max-width: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 12px 22px;
+    background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(10px);
+    border: 2px solid #fff;
+    border-radius: 100px;
+    box-shadow: 0 14px 34px -20px rgba(74,110,160,0.55);
+    transition: padding .35s ease, box-shadow .35s ease;
+  }
+  nav.scrolled { box-shadow: 0 12px 26px -16px rgba(74,110,160,0.6); }
+  .nav-name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .nav-name span { color: var(--pink); }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+    position: relative;
+    padding: 6px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: color .25s ease, background .25s ease;
+  }
+  .nav-links a:hover { color: var(--accent); background: var(--pink-soft); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 90px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: var(--display);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 26px;
+    background: #fff; padding: 7px 16px 7px 12px; border-radius: 100px;
+    box-shadow: 0 8px 22px -14px rgba(74,110,160,0.5);
+  }
+  .hero-eyebrow .bar { width: 16px; height: 16px; background: var(--pink); border-radius: 50%; box-shadow: 0 0 0 4px var(--pink-soft); }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(68px, 14vw, 200px);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+  .hero .latin {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(12px, 1.3vw, 16px);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-top: 22px;
+    margin-left: 4px;
+  }
+  .hero-tag {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(20px, 2.6vw, 31px);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 720px;
+    margin-top: 40px;
+    text-wrap: balance;
+  }
+  .hero-tag b { font-weight: 700; color: var(--accent); }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 48px;
+  }
+  .hero-meta .item {
+    font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent);
+    background: #fff; padding: 8px 16px; border-radius: 100px; position: relative;
+    box-shadow: 0 6px 16px -12px rgba(74,110,160,0.6);
+  }
+  .hero-meta .item b { color: var(--pink); font-weight: 700; }
+
+  .scroll-cue {
+    position: absolute; bottom: 34px; right: 40px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-faint); display: flex; align-items: center; gap: 10px;
+  }
+  .scroll-cue .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:.35; transform:scale(.8);} 50%{opacity:1; transform:scale(1.25);} }
+
+  /* hero decorative art */
+  .hero { overflow: hidden; }
+  .hero > *:not(.hero-art) { position: relative; z-index: 1; }
+  .hero-art {
+    position: absolute; top: 50%; right: -4%; transform: translateY(-50%);
+    width: min(46vw, 580px); z-index: 0; pointer-events: none;
+    opacity: 0; animation: artIn 1.6s cubic-bezier(.22,1,.36,1) .3s forwards;
+  }
+  .hero-art svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .hero-art .cloud-w { fill: #fff; stroke: var(--accent-soft); stroke-width: 3; stroke-linejoin: round; }
+  .hero-art .win { fill: var(--accent-soft); }
+  .hero-art .eye { fill: #5a7fc0; }
+  .hero-art .cheek { fill: var(--pink); opacity: 0.75; }
+  .hero-art .mouth { fill: none; stroke: #5a7fc0; stroke-width: 3; stroke-linecap: round; }
+  .hero-art .spark { fill: var(--pink); }
+  .hero-art .spark-b { fill: var(--accent-soft); }
+  .hero-art .heart { fill: var(--pink); }
+  .hero-art .roof { fill: var(--pink-soft); stroke: var(--accent-soft); stroke-width: 3; stroke-linejoin: round; }
+  .hero-art .float1 { animation: bob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .hero-art .float2 { animation: bob 6.5s ease-in-out infinite .5s; transform-box: fill-box; transform-origin: center; }
+  .hero-art .twinkle { animation: tw 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes bob { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+  @keyframes tw { 0%,100%{ opacity: .35; transform: scale(.7);} 50%{ opacity: 1; transform: scale(1);} }
+  @keyframes artIn { to { opacity: 0.9; } }
+  @media (prefers-reduced-motion: reduce) { .hero-art { animation: none; opacity: 0.9; } }
+  @media (max-width: 820px) { .hero-art { display: none; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block { padding: 130px 0; position: relative; }
+  .sec-head {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 50px;
+  }
+  .sec-num {
+    font-family: var(--display); font-size: 14px; font-weight: 700; color: #fff;
+    background: var(--pink); padding: 5px 13px; border-radius: 100px; letter-spacing: 0.04em;
+    box-shadow: 0 8px 18px -10px var(--pink);
+  }
+  .sec-title {
+    font-family: var(--serif); font-size: clamp(30px, 4.4vw, 50px);
+    letter-spacing: 0.01em; color: var(--accent); white-space: nowrap;
+  }
+  .sec-kicker { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-left: auto; background:#fff; padding:6px 14px; border-radius:100px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 70px; align-items: start; }
+  .about-lead {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(22px, 2.4vw, 30px); line-height: 1.6; color: var(--accent);
+    text-wrap: pretty;
+  }
+  .about-lead b { color: var(--pink); }
+  .about-body { font-size: 15.5px; color: var(--ink-soft); margin-top: 26px; line-height: 1.95; max-width: 560px; }
+  .pillars { display: flex; flex-direction: column; gap: 12px; }
+  .pillar { padding: 18px 22px; border-radius: 18px; background: #fff; display: flex; gap: 16px; align-items: center; box-shadow: 0 12px 26px -22px rgba(74,110,160,0.7); transition: transform .25s ease; }
+  .pillar:hover { transform: translateX(6px); }
+  .pillar .n { font-family: var(--display); font-weight: 700; font-size: 15px; color: #fff; background: var(--accent-soft); min-width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+  .pillar .t { font-weight: 700; font-size: 16px; color: var(--accent); }
+  .pillar .d { display: block; font-weight: 400; font-size: 13.5px; color: var(--ink-faint); margin-top: 2px; }
+
+  /* ---------- CAREER ---------- */
+  #career { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #fff6fb 100%); }
+  .career-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .crow {
+    display: grid; grid-template-columns: 92px 1fr; gap: 20px;
+    padding: 22px 24px; border-radius: 20px; background: #fff;
+    align-items: center; box-shadow: 0 14px 30px -24px rgba(74,110,160,0.75);
+    transition: transform .25s ease;
+  }
+  .crow:hover { transform: translateY(-4px); }
+  .crow .label { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #fff; background: var(--accent-soft); padding: 5px 0; border-radius: 100px; text-align: center; }
+  .crow .val { font-family: var(--serif); font-size: 21px; color: var(--accent); }
+  .crow .val small { display: block; font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-top: 4px; letter-spacing: 0; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-search {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 2px solid #fff; border-radius: 100px;
+    padding: 6px 8px 6px 18px; margin-bottom: 24px; max-width: 560px;
+    box-shadow: 0 14px 30px -22px rgba(74,110,160,0.8);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .proj-search:focus-within { border-color: var(--pink); box-shadow: 0 0 0 4px var(--pink-soft); }
+  .proj-search .ps-icon { width: 19px; height: 19px; color: var(--accent-soft); flex-shrink: 0; }
+  .proj-search input {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-family: var(--sans); font-size: 15px; color: var(--ink); padding: 8px 0;
+  }
+  .proj-search input::placeholder { color: var(--ink-faint); }
+  .proj-search input::-webkit-search-cancel-button { display: none; }
+  .proj-search #projSearchClear {
+    border: none; cursor: pointer; flex-shrink: 0;
+    width: 34px; height: 34px; border-radius: 50%; background: var(--paper-2);
+    color: var(--accent); font-size: 13px; line-height: 1;
+    display: none; place-items: center; transition: background .2s ease, transform .15s ease;
+  }
+  .proj-search #projSearchClear:hover { background: var(--pink-soft); }
+  .proj-search #projSearchClear:active { transform: scale(0.9); }
+  .proj-search.has-text #projSearchClear { display: grid; }
+  .proj-noresult {
+    display: none; font-family: var(--sans); font-size: 15px; color: var(--ink-soft);
+    background: #fff; border: 2px dashed var(--pink-soft); border-radius: 20px;
+    padding: 26px; text-align: center; margin-bottom: 8px;
+  }
+  .proj-noresult b { color: var(--pink); font-weight: 700; }
+  .proj-noresult.show { display: block; }
+  .proj.is-hidden { display: none; }
+  .proj mark { background: var(--pink-soft); color: var(--accent); border-radius: 4px; padding: 0 2px; }
+  .proj-list { display: flex; flex-direction: column; gap: 18px; }
+  .proj {
+    display: grid; grid-template-columns: 1fr 320px;
+    gap: 44px; align-items: center;
+    padding: 26px; border: 2px solid #fff; border-radius: 26px;
+    background: var(--card);
+    position: relative; overflow: hidden;
+    box-shadow: 0 18px 40px -28px rgba(74,110,160,0.7);
+    transition: transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .proj:hover { transform: translateY(-5px); box-shadow: 0 28px 50px -28px rgba(74,110,160,0.6); border-color: var(--pink-soft); }
+  .proj .pbody { min-width: 0; }
+  .proj .phead { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .proj .pnum { font-family: var(--display); font-size: 13px; font-weight: 700; color: #fff; background: var(--accent-soft); padding: 4px 11px; border-radius: 100px; letter-spacing: 0.04em; }
+  .proj .ptitle {
+    font-family: var(--serif); font-size: clamp(21px, 2.4vw, 28px);
+    color: var(--accent); line-height: 1.3; letter-spacing: 0.01em; transition: color .3s ease;
+  }
+  .proj:hover .ptitle { color: var(--pink); }
+  .proj .pdesc { font-size: 14.5px; color: var(--ink-soft); max-width: 520px; line-height: 1.65; }
+  .proj .ptags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .proj .ptags span {
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--accent);
+    background: var(--paper-2); padding: 5px 12px; border-radius: 100px;
+  }
+  .proj .plink {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); transition: gap .25s ease;
+  }
+  .proj .plink:hover { gap: 13px; }
+  .proj .plink svg { width: 15px; height: 15px; }
+  .proj .plink.muted { color: var(--ink-faint); }
+
+  /* project media (thumbnail / video) */
+  .pmedia {
+    width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+    background: var(--paper-2); border: 2px solid #fff;
+    position: relative; box-shadow: 0 16px 34px -24px rgba(74,110,160,0.8);
+  }
+  .pmedia image-slot { width: 100%; height: 100%; display: block; }
+  .pmedia .pvideo-frame { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--navy); }
+  .pmedia .pvideo-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  @media (max-width: 760px) {
+    .proj { grid-template-columns: 1fr; gap: 24px; padding: 22px; }
+    .proj .pmedia { order: -1; }
+  }
+
+  /* ---------- GUESTBOOK ---------- */
+  #guestbook { background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #eef7ff 100%); }
+  .gb-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: start; }
+  .gb-form { position: sticky; top: 100px; background: #fff; border: 2px solid #fff; border-radius: 26px; padding: 30px; box-shadow: 0 18px 40px -28px rgba(74,110,160,0.7); }
+  .gb-form .lead { font-family: var(--serif); font-size: clamp(20px,2.2vw,26px); line-height: 1.45; color: var(--accent); margin-bottom: 22px; text-wrap: pretty; }
+  .gb-field { margin-bottom: 16px; }
+  .gb-field label { display: block; font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent-soft); margin-bottom: 8px; }
+  .gb-field input, .gb-field textarea {
+    width: 100%; font-family: var(--sans); font-size: 15px; color: var(--ink);
+    background: var(--paper); border: 2px solid transparent; border-radius: 14px;
+    padding: 13px 16px; transition: border-color .2s ease, box-shadow .2s ease; resize: vertical;
+  }
+  .gb-field input:focus, .gb-field textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px var(--pink-soft); }
+  .gb-field textarea { min-height: 96px; line-height: 1.6; }
+  .gb-submit {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+    color: #fff; background: var(--pink); border: none; border-radius: 100px;
+    padding: 13px 28px; margin-top: 4px; box-shadow: 0 12px 24px -12px var(--pink);
+    transition: background .25s ease, transform .15s ease;
+  }
+  .gb-submit:hover { background: #f48bb8; transform: translateY(-2px); }
+  .gb-submit:active { transform: scale(0.97); }
+  .gb-submit svg { width: 15px; height: 15px; }
+
+  .gb-list { display: flex; flex-direction: column; gap: 16px; }
+  .gb-count { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent-soft); margin-bottom: 10px; }
+  .gb-empty { font-size: 14.5px; color: var(--ink-faint); padding: 36px 0; background:#fff; border-radius: 20px; text-align: center; }
+  .gb-card {
+    background: var(--card); border: 2px solid #fff; border-radius: 20px;
+    padding: 22px 24px; position: relative;
+    box-shadow: 0 14px 30px -26px rgba(74,110,160,0.8);
+    animation: gbIn .5s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes gbIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .gb-card .qm { font-family: var(--serif); font-size: 44px; line-height: 0.6; color: var(--pink-soft); position: absolute; top: 20px; right: 22px; }
+  .gb-card .msg { font-size: 15.5px; color: var(--ink); line-height: 1.7; white-space: pre-wrap; word-break: break-word; padding-right: 30px; }
+  .gb-card .meta { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .gb-card .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--pink); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 15px; flex-shrink: 0; }
+  .gb-card .who { font-weight: 700; font-size: 14px; color: var(--accent); }
+  .gb-card .when { font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+  .gb-card .del { position: absolute; bottom: 18px; right: 20px; font-size: 11px; color: var(--ink-faint); cursor: pointer; opacity: 0; transition: opacity .2s ease, color .2s ease; }
+  .gb-card:hover .del { opacity: 1; }
+  .gb-card .del:hover { color: #c0392b; }
+
+  @media (max-width: 900px) {
+    .gb-grid { grid-template-columns: 1fr; gap: 40px; }
+    .gb-form { position: static; }
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer { position: relative; background: linear-gradient(160deg, #bfe0fb 0%, #d9c9f5 55%, #ffd2e6 100%); color: #fff; padding: 120px 0 50px; border-radius: 48px 48px 0 0; margin-top: 40px; overflow: hidden; }
+  footer { position: relative; background: linear-gradient(160deg, #bfe0fb 0%, #d9c9f5 55%, #ffd2e6 100%); color: #fff; padding: 110px 0 50px; border-radius: 48px 48px 0 0; margin-top: 40px; overflow: hidden; }
+  .foot-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; position: relative; }
+  .foot-big {
+    font-family: var(--serif); font-size: clamp(38px, 6vw, 80px);
+    line-height: 1.12; letter-spacing: 0.01em; color: #fff;
+    text-shadow: 3px 3px 0 rgba(255,255,255,0.35);
+  }
+  .foot-big span { color: var(--pink); }
+  .foot-meta { text-align: right; font-size: 13.5px; color: rgba(255,255,255,0.85); line-height: 1.95; font-weight: 500; }
+  .foot-meta b { color: #fff; font-weight: 700; }
+  .foot-rule { height: 2px; background: rgba(255,255,255,0.4); border-radius: 2px; margin: 56px 0 24px; }
+  .foot-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; letter-spacing: 0.04em; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .scroll-cue .dot { animation: none; } }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .wrap { padding-left: 24px; padding-right: 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .career-grid { grid-template-columns: 1fr; gap: 12px; }
+    .nav-links { gap: 4px; }
+    .nav-links a.hide-sm { display: none; }
+    section.block { padding: 90px 0; }
+    .scroll-cue { display: none; }
+  }
+  @media (max-width: 520px) {
+    .hero-meta { gap: 8px 16px; }
+    .hero-meta .item { padding: 0; }
+    .hero-meta .item:not(:last-child)::after { display: none; }
+    .proj .parrow .arc { width: 36px; height: 36px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="#top" class="nav-name">이예슬<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about" class="hide-sm">소개</a>
+      <a href="#career">경력</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#guestbook">방명록</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero wrap" id="top" data-screen-label="히어로">
+    <div class="hero-eyebrow reveal"><span class="bar"></span>Portfolio · 2026</div>
+    <h1 class="reveal d1">이예슬</h1>
+    <div class="latin reveal d2">Lee&nbsp;&nbsp;Yeseul · Real&nbsp;Estate&nbsp;Planner</div>
+    <p class="hero-tag reveal d2">부동산을 <b>데이터로 기획</b>하는<br />공인중개사이자 분양기획자입니다.</p>
+    <div class="hero-meta reveal d3">
+      <div class="item"><b>2000</b>년생</div>
+      <div class="item">공인중개사</div>
+      <div class="item">분양기획자</div>
+      <div class="item">부동산학 학사</div>
+      <div class="item">태복플래닝</div>
+    </div>
+    <div class="scroll-cue"><span class="dot"></span>Scroll</div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="block wrap" id="about" data-screen-label="소개">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">소개</h2>
+      <span class="sec-kicker hide-sm">About</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-lead reveal">부동산학을 전공하고 <b>공인중개사 자격</b>을 갖춘 분양기획자입니다. 현장의 감각에 데이터와 자동화를 더해, 더 빠르고 정확한 분양 기획을 만듭니다.</p>
+        <p class="about-body reveal d1">청약 시장과 고객의 목소리를 숫자로 읽어내는 일에 관심이 많습니다. 공공데이터를 분석하고, 흩어진 VOC를 한곳에 모으고, 반복되는 콘텐츠 제작을 AI로 자동화하며 — 기획의 근거를 직접 만들어 왔습니다. 부동산이라는 오프라인 비즈니스를, 데이터로 더 또렷하게 들여다보는 신입 기획자입니다.</p>
+      </div>
+      <div class="reveal d1">
+        <div class="pillars">
+          <div class="pillar"><span class="n">A</span><span><span class="t">청약·분양 시장 분석</span><span class="d">공공데이터 기반 시장·수요 해석</span></span></div>
+          <div class="pillar"><span class="n">B</span><span><span class="t">데이터 대시보드 설계</span><span class="d">지표 정의부터 시각화까지</span></span></div>
+          <div class="pillar"><span class="n">C</span><span><span class="t">VOC 수집·분석</span><span class="d">고객의 목소리를 구조화</span></span></div>
+          <div class="pillar"><span class="n">D</span><span><span class="t">AI 콘텐츠 자동화</span><span class="d">정보 영상·콘텐츠 제작 효율화</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section class="block" id="career" data-screen-label="경력">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">경력 &amp; 자격</h2>
+        <span class="sec-kicker hide-sm">Profile</span>
+      </div>
+      <div class="career-grid">
+        <div class="crow reveal"><span class="label">소속</span><span class="val">태복플래닝<small>분양기획</small></span></div>
+        <div class="crow reveal d1"><span class="label">직무</span><span class="val">분양기획자<small>공인중개사</small></span></div>
+        <div class="crow reveal"><span class="label">자격</span><span class="val">공인중개사<small>국가공인 자격</small></span></div>
+        <div class="crow reveal d1"><span class="label">학력</span><span class="val">부동산학 학사<small>부동산학과 졸업</small></span></div>
+        <div class="crow reveal"><span class="label">출생</span><span class="val">2000년<small>Born in 2000</small></span></div>
+        <div class="crow reveal d1"><span class="label">경력</span><span class="val">신입<small>Entry-level · 2026</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="block wrap" id="projects" data-screen-label="프로젝트">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">프로젝트</h2>
+      <span class="sec-kicker hide-sm">Selected Work</span>
+    </div>
+    <div class="proj-search reveal">
+      <svg class="ps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.2-4.2"></path></svg>
+      <input id="projSearch" type="search" placeholder="프로젝트 검색 — 예: 청약, VOC, AI, 대시보드" autocomplete="off" />
+      <button id="projSearchClear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="proj-noresult" id="projNoResult">앗, <b></b> 에 대한 결과가 없어요.</div>
+    <div class="proj-list" id="projList">
+
+      <div class="proj reveal">
+        <div class="pbody">
+          <div class="phead">
+            <span class="pnum">P.01</span>
+            <span class="ptitle">청약 당첨 통계 대시보드</span>
+          </div>
+          <p class="pdesc">공공데이터포털 API를 연동해 청약 당첨 통계를 연령·지역·기간별로 집계하고 시각화한 대시보드. 분양 기획을 위한 시장 수요를 데이터로 읽어냅니다.</p>
+          <div class="ptags"><span>공공데이터포털</span><span>데이터 시각화</span><span>청약 분석</span></div>
+          <a class="plink" href="https://i-15ld.vercel.app/winners?tab=age&statDe=202512&page=1" target="_blank" rel="noopener">View Live<svg viewBox="0 0 24 24" fill="none" stroke="#2455d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+        <div class="pmedia">
+          <image-slot id="proj1" fit="cover" placeholder="대시보드 스크린샷을 끌어다 놓으세요"></image-slot>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="pbody">
+          <div class="phead">
+            <span class="pnum">P.02</span>
+            <span class="ptitle">VOC 수집·분석 대시보드</span>
+          </div>
+          <p class="pdesc">Google Workspace(GWS) 메일을 연동해 고객 VOC를 자동으로 수집·분류·분석하는 대시보드. 흩어진 고객의 목소리를 한곳에 모아 인사이트로 정리합니다.</p>
+          <div class="ptags"><span>GWS 연동</span><span>VOC 분석</span><span>자동 수집</span></div>
+          <a class="plink" href="https://mail-dashboard-yw72.vercel.app" target="_blank" rel="noopener">View Live<svg viewBox="0 0 24 24" fill="none" stroke="#2455d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+        <div class="pmedia">
+          <image-slot id="proj2" fit="cover" placeholder="대시보드 스크린샷을 끌어다 놓으세요"></image-slot>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="pbody">
+          <div class="phead">
+            <span class="pnum">P.03</span>
+            <span class="ptitle">AI 정보 영상 자동화</span>
+          </div>
+          <p class="pdesc">부동산 정보 콘텐츠를 자동으로 영상화하는 프로젝트. 반복되는 정보 영상 제작 과정을 AI 파이프라인으로 자동화합니다. 오른쪽에서 샘플 결과물을 바로 확인할 수 있습니다.</p>
+          <div class="ptags"><span>AI 자동화</span><span>영상 생성</span><span>콘텐츠</span></div>
+          <a class="plink muted" href="https://drive.google.com/file/d/1PAIHRHNfj5c4zoHFAE4eUAKQaPDDY01m/view" target="_blank" rel="noopener">Google Drive에서 열기<svg viewBox="0 0 24 24" fill="none" stroke="#8a93a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+        <div class="pmedia">
+          <div class="pvideo-frame">
+            <iframe src="https://drive.google.com/file/d/1PAIHRHNfj5c4zoHFAE4eUAKQaPDDY01m/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GUESTBOOK -->
+  <section class="block" id="guestbook" data-screen-label="방명록">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">방명록</h2>
+        <span class="sec-kicker hide-sm">Guestbook</span>
+      </div>
+      <div class="gb-grid">
+        <div class="gb-form reveal">
+          <p class="lead">남겨주시는 한 마디가<br />큰 힘이 됩니다.</p>
+          <form id="gbForm">
+            <div class="gb-field">
+              <label for="gbName">이름</label>
+              <input id="gbName" type="text" maxlength="20" placeholder="성함을 적어주세요" required />
+            </div>
+            <div class="gb-field">
+              <label for="gbMsg">메시지</label>
+              <textarea id="gbMsg" maxlength="300" placeholder="응원과 피드백을 남겨주세요" required></textarea>
+            </div>
+            <button class="gb-submit" type="submit">
+              남기기
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="reveal d1">
+          <div class="gb-count" id="gbCount">방명록</div>
+          <div class="gb-list" id="gbList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-screen-label="푸터">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-big reveal">함께<br />기획해요<span>.</span></div>
+        <div class="foot-meta reveal d1">
+          <div><b>이예슬</b> · 분양기획자</div>
+          <div>태복플래닝</div>
+          <div>공인중개사 · 부동산학 학사</div>
+        </div>
+      </div>
+      <div class="foot-rule"></div>
+      <div class="foot-bot">
+        <span>© 2026 Lee Yeseul. Portfolio.</span>
+        <span>Real Estate × Data</span>
+      </div>
+    </div>
+  </footer>
+
+<script src="image-slot.js"></script>
+<script>
+  // nav shrink on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // ---------- PROJECT SEARCH ----------
+  (function () {
+    const box = document.querySelector('.proj-search');
+    const input = document.getElementById('projSearch');
+    const clear = document.getElementById('projSearchClear');
+    const noResult = document.getElementById('projNoResult');
+    const cards = Array.from(document.querySelectorAll('#projList .proj'));
+
+    // cache original HTML of searchable fields per card
+    const fields = cards.map((card) => ({
+      card,
+      nodes: Array.from(card.querySelectorAll('.ptitle, .pdesc, .ptags span')).map((n) => ({ n, html: n.innerHTML, text: n.textContent })),
+      hay: card.querySelector('.pbody').textContent.toLowerCase(),
+    }));
+
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    function run(q) {
+      const term = q.trim().toLowerCase();
+      box.classList.toggle('has-text', q.length > 0);
+      let shown = 0;
+      const re = term ? new RegExp('(' + esc(term) + ')', 'gi') : null;
+      fields.forEach((f) => {
+        const match = !term || f.hay.includes(term);
+        f.card.classList.toggle('is-hidden', !match);
+        if (match) shown++;
+        // highlight
+        f.nodes.forEach((o) => {
+          if (term && match) {
+            o.n.innerHTML = o.text.replace(re, '<mark>$1</mark>');
+          } else if (o.n.innerHTML !== o.html) {
+            o.n.innerHTML = o.html;
+          }
+        });
+      });
+      if (term && shown === 0) {
+        noResult.querySelector('b').textContent = '“' + q.trim() + '”';
+        noResult.classList.add('show');
+      } else {
+        noResult.classList.remove('show');
+      }
+    }
+
+    input.addEventListener('input', () => run(input.value));
+    clear.addEventListener('click', () => { input.value = ''; run(''); input.focus(); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; run(''); } });
+  })();
+
+
+  // ---------- GUESTBOOK ----------
+  (function () {
+    const KEY = 'yeseul_guestbook_v1';
+    const form = document.getElementById('gbForm');
+    const nameEl = document.getElementById('gbName');
+    const msgEl = document.getElementById('gbMsg');
+    const listEl = document.getElementById('gbList');
+    const countEl = document.getElementById('gbCount');
+
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    const save = (d) => localStorage.setItem(KEY, JSON.stringify(d));
+    const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const when = (ts) => {
+      const d = new Date(ts), now = Date.now(), diff = (now - ts) / 1000;
+      if (diff < 60) return '방금 전';
+      if (diff < 3600) return Math.floor(diff / 60) + '분 전';
+      if (diff < 86400) return Math.floor(diff / 3600) + '시간 전';
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    function render() {
+      const data = load();
+      countEl.textContent = data.length ? `방명록 · ${data.length}` : '방명록';
+      if (!data.length) {
+        listEl.innerHTML = '<div class="gb-empty">아직 남겨진 글이 없어요. 첫 메시지를 남겨주세요.</div>';
+        return;
+      }
+      listEl.innerHTML = data.map((it) => `
+        <div class="gb-card">
+          <span class="qm">&rdquo;</span>
+          <div class="msg">${esc(it.msg)}</div>
+          <div class="meta">
+            <span class="avatar">${esc(it.name.trim().charAt(0) || '?')}</span>
+            <span class="who">${esc(it.name)}</span>
+            <span class="when">${when(it.ts)}</span>
+          </div>
+          <span class="del" data-id="${it.id}">삭제</span>
+        </div>`).join('');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = nameEl.value.trim(), msg = msgEl.value.trim();
+      if (!name || !msg) return;
+      const data = load();
+      data.unshift({ id: Date.now() + '' + Math.floor(Math.random() * 1000), name, msg, ts: Date.now() });
+      save(data);
+      form.reset();
+      render();
+    });
+
+    listEl.addEventListener('click', (e) => {
+      const del = e.target.closest('.del');
+      if (!del) return;
+      if (!confirm('이 글을 삭제할까요?')) return;
+      save(load().filter((it) => it.id !== del.dataset.id));
+      render();
+    });
+
+    render();
+  })();
+
+</script>
+</body>
+</html>
